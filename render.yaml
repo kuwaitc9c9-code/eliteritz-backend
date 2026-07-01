@@ -1,0 +1,46 @@
+# render.yaml — لمستودع يكون فيه package.json و src/ في الجذر الرئيسي
+# مباشرة (كما هو الحال حالياً في مستودعكم). لا يوجد أي "rootDir" هنا عمداً:
+# رأيت التعليق ذلك المفتاح في نسخة سابقة من هذا الملف وسبّب لبساً — القاعدة
+# البسيطة هي: لا تكتب rootDir إطلاقاً إلا إذا كان الـ backend مجلداً فرعياً
+# داخل مستودع يحوي أيضاً ملفات أخرى (مثل الواجهة الأمامية) في نفس الجذر.
+# بما أن package.json عندكم في جذر المستودع مباشرة، هذا الملف صحيح كما هو.
+
+services:
+  - type: web
+    name: eliteritz-api
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: main
+
+    buildCommand: npm install
+    startCommand: node src/server.js
+    healthCheckPath: /api/health
+
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CORS_ORIGIN
+        value: https://YOUR-DOMAIN.com   # TODO: ضع نطاق موقعك على cPanel
+      - key: JWT_SECRET
+        generateValue: true               # Render يولّد قيمة عشوائية آمنة تلقائياً
+
+      # المفاتيح التالية سرّية — أدخل قيمها يدوياً من لوحة Render
+      # (Dashboard → Environment) وليس هنا، لذلك تركناها sync:false
+      - key: DUFFEL_API_KEY
+        sync: false
+      - key: TRAVELPAYOUTS_API_TOKEN
+        sync: false
+      - key: TRAVELPAYOUTS_MARKER
+        sync: false
+      - key: PAYPAL_CLIENT_ID
+        sync: false
+      - key: PAYPAL_CLIENT_SECRET
+        sync: false
+      - key: PAYPAL_ENV
+        value: sandbox
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_USER
