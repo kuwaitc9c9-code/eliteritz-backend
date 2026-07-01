@@ -14,7 +14,7 @@ router.post("/payment", async (req, res, next) => {
     const { offerId, passengers } = req.body || {};
     if (!offerId) return res.status(400).json({ error: "offerId مطلوب" });
 
-    const offer = await duffel.getOffer(offerId);
+    const { offer } = await duffel.getOfferForConfirm(offerId);
     const { paypalOrderId } = await paypal.createOrder({
       amount: offer.totalAmount,
       currency: offer.totalCurrency,
@@ -105,4 +105,4 @@ router.post("/:id/resend-email", async (req, res, next) => {
   }
 });
 
-module.exports = router;
+module.expo

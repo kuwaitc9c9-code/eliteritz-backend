@@ -24,11 +24,11 @@ router.post("/offer/confirm", async (req, res, next) => {
   try {
     const { offerId } = req.body || {};
     if (!offerId) return res.status(400).json({ error: "offerId مطلوب" });
-    const offer = await duffel.getOffer(offerId);
-    res.json(offer);
+    const confirm = await duffel.getOfferForConfirm(offerId);
+    res.json(confirm);
   } catch (err) {
     next(err);
   }
 });
 
-module.exports = router;
+module.expo
